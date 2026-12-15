@@ -1,0 +1,50 @@
+{
+  "api_base": {
+    "description": "MoNexus 后端地址",
+    "type": "string",
+    "hint": "不带 /api，例如 https://your-domain.com。填好后可在机器人里发送 /检查配置 验证连通性。",
+    "default": ""
+  },
+  "bot_secret": {
+    "description": "共享密钥 BOT_SHARED_SECRET",
+    "type": "string",
+    "hint": "必须与服务端 .env 的 BOT_SHARED_SECRET 完全一致。该密钥可伪造任意用户签到，切勿泄露。",
+    "default": "",
+    "secret": true
+  },
+  "platform": {
+    "description": "平台标识",
+    "type": "string",
+    "hint": "用于后端 (platform, platformId) 复合键。留空则自动按适配器推断（aiocqhttp→qq，telegram→telegram）。多平台实例建议留空。",
+    "default": ""
+  },
+  "group_at_required": {
+    "description": "群聊需 @机器人",
+    "type": "bool",
+    "hint": "开启后，群里必须 @机器人 才响应签到，防止刷屏。",
+    "default": true
+  },
+  "reminder_enabled": {
+    "description": "启用每日定时催签",
+    "type": "bool",
+    "hint": "向今日未签到的已绑定用户发送私聊提醒。",
+    "default": true
+  },
+  "reminder_hour": {
+    "description": "催签时间（小时）",
+    "type": "int",
+    "hint": "24 小时制，按 AstrBot 所在服务器时区。",
+    "default": 21
+  },
+  "reminder_minute": {
+    "description": "催签时间（分钟）",
+    "type": "int",
+    "default": 0
+  },
+  "reminder_message": {
+    "description": "催签私聊文案",
+    "type": "string",
+    "hint": "留空使用默认文案。",
+    "default": "今天还没签到哦，回复「签到」即可领取纽粒～"
+  }
+}

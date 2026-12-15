@@ -1,0 +1,7 @@
+# Runtime state, bytecode, and local configs/secrets
+data/
+__pycache__/
+*.py[cod]
+*config*.json
+.env
+.env.*
